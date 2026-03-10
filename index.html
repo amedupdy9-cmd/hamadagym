@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamada Gym Plus - Dashboard</title>
+    <meta name="description" content="Hamada Gym Plus Member Management">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-dumbbell"></i>
+            </div>
+            <h1>Hamada Gym <span class="text-yellow">Plus</span></h1>
+        </div>
+        <button class="menu-btn" aria-label="Menu" id="logout-btn" style="display: none;">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </header>
+
+    <!-- Login Screen -->
+    <main class="container" id="login-screen">
+        <section class="hero login-hero" style="text-align: center; margin-top: 3rem; margin-bottom: 2rem;">
+            <div class="logo-icon" style="margin: 0 auto 1rem auto; width: 64px; height: 64px; font-size: 2rem;">
+                <i class="fa-solid fa-dumbbell"></i>
+            </div>
+            <h2 class="page-title">Welcome Back</h2>
+            <p class="page-subtitle">Soo gal si aad u maamusho xogta xubnaha Gym-ka (Login to manage gym members).</p>
+        </section>
+
+        <section class="contact-form-section">
+            <form class="contact-form" id="login-form">
+                <div class="form-group">
+                    <label for="admin-pin">Admin PIN</label>
+                    <input type="password" id="admin-pin" placeholder="Geli PIN-ka (Enter PIN)" required>
+                </div>
+                <button type="submit" class="btn-submit">
+                    Login <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Main Content (Dashboard) -->
+    <main class="container" id="dashboard-screen" style="display: none;">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2 class="page-title">Dashboard</h2>
+            <p class="page-subtitle">Diiwaangeli xubnaha cusub, dooq macalinka, oo la soco bixinta lacagaha.</p>
+        </section>
+
+        <!-- Views Container -->
+        <div id="views-container">
+            
+            <!-- HOME VIEW -->
+            <div id="view-home" class="app-view active-view">
+                <!-- Stats Section -->
+                <section class="contact-info stats-grid">
+                    <div class="info-card stat-card">
+                        <div class="icon-wrapper">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Total Members</h3>
+                            <p class="primary-text total-members-count">0</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card stat-card">
+                        <div class="icon-wrapper" style="color: #10b981; background-color: rgba(16, 185, 129, 0.1);">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Paid (Bixiyay)</h3>
+                            <p class="primary-text paid-members-count">0</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card stat-card">
+                        <div class="icon-wrapper" style="color: #ef4444; background-color: rgba(239, 68, 68, 0.1);">
+                            <i class="fa-solid fa-times-circle"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Unpaid (Ma bixin)</h3>
+                            <p class="primary-text unpaid-members-count">0</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Registration Form Section -->
+                <section class="contact-form-section" style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary); font-family: var(--ff-display);">Diiwaangeli Xubin Cusub (Register Member)</h3>
+                    <form class="contact-form" id="register-form">
+                        <div class="form-group">
+                            <label for="member-name">Magaca Xubinta (Member Name)</label>
+                            <input type="text" id="member-name" placeholder="E.g., Ahmed Ali" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="trainer">Xulo Macalinkii Tababari Lahaa (Select Trainer)</label>
+                            <div class="select-wrapper">
+                                <select id="trainer" required>
+                                    <option value="">-- Dooro Macalinka (Choose Trainer) --</option>
+                                    <option value="Macalin Ali">Macalin Ali</option>
+                                    <option value="Macalin Ahmed">Macalin Ahmed</option>
+                                    <option value="Macalin Farah">Macalin Farah</option>
+                                    <option value="Macalin Hassan">Macalin Hassan</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down select-icon"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Xaalada Bixinta (Payment Status)</label>
+                            <div class="payment-radios">
+                                <label class="radio-label">
+                                    <input type="radio" name="payment-status" value="paid" required> 
+                                    <span><i class="fa-solid fa-check-circle" style="color:#10b981;"></i> Wuu Bixiyay (Paid)</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="payment-status" value="unpaid"> 
+                                    <span><i class="fa-solid fa-times-circle" style="color:#ef4444;"></i> Ma Bixin (Unpaid)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            Diiwaangeli (Register) <i class="fa-solid fa-user-plus"></i>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Members List Section moved back to HOME VIEW -->
+                <section class="members-list-section" style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h3 style="color: var(--text-primary); font-family: var(--ff-display); margin:0;">Diiwaanka Xubnaha (Directory)</h3>
+                        <div class="search-box">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="search-member" placeholder="Raadi xubin...">
+                        </div>
+                    </div>
+                    <div class="members-container" id="members-list">
+                        <!-- Members will be injected here via JavaScript -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- TRAINERS VIEW -->
+            <div id="view-trainers" class="app-view" style="display: none;">
+                <section style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--text-primary); font-family: var(--ff-display);">Macalimiinta (Trainers)</h3>
+                    <div class="trainers-grid">
+                        <div class="trainer-card">
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=200&h=200&auto=format&fit=crop" alt="Trainer" class="trainer-img">
+                            <h4>Macalin Ali</h4>
+                            <p class="trainer-spec">Strength & Conditioning</p>
+                        </div>
+                        <div class="trainer-card">
+                            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=200&h=200&auto=format&fit=crop" alt="Trainer" class="trainer-img">
+                            <h4>Macalin Ahmed</h4>
+                            <p class="trainer-spec">Bodybuilding Specialist</p>
+                        </div>
+                        <div class="trainer-card">
+                            <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=200&h=200&auto=format&fit=crop" alt="Trainer" class="trainer-img">
+                            <h4>Macalin Farah</h4>
+                            <p class="trainer-spec">Cardio & Weight Loss</p>
+                        </div>
+                        <div class="trainer-card">
+                            <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=200&h=200&auto=format&fit=crop" alt="Trainer" class="trainer-img">
+                            <h4>Macalin Hassan</h4>
+                            <p class="trainer-spec">CrossFit & Agility</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--text-primary); font-family: var(--ff-display);">Agabyada Gym-ka (Equipment)</h3>
+                    <div class="trainers-grid">
+                        <div class="trainer-card clickable-card" data-category="dumbbells" style="padding: 1rem; cursor: pointer;">
+                            <img src="https://images.unsplash.com/photo-1583454155184-870a48b5abcb?q=80&w=200&h=200&auto=format&fit=crop" alt="Dumbbells" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid var(--border-color);">
+                            <h4 style="font-size: 0.9rem;">Biraha Waaweyn <br>(Dumbbells)</h4>
+                        </div>
+                        <div class="trainer-card clickable-card" data-category="treadmills" style="padding: 1rem; cursor: pointer;">
+                            <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=200&h=200&auto=format&fit=crop" alt="Treadmills" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid var(--border-color);">
+                            <h4 style="font-size: 0.9rem;">Qalabka Orodka <br>(Treadmills)</h4>
+                        </div>
+                        <div class="trainer-card clickable-card" data-category="benches" style="padding: 1rem; cursor: pointer;">
+                            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=200&h=200&auto=format&fit=crop" alt="Bench Press" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid var(--border-color);">
+                            <h4 style="font-size: 0.9rem;">Sariiraha Birta <br>(Bench Press)</h4>
+                        </div>
+                        <div class="trainer-card clickable-card" data-category="bikes" style="padding: 1rem; cursor: pointer;">
+                            <img src="https://images.unsplash.com/photo-1598266663412-7f7998ce8e93?q=80&w=200&h=200&auto=format&fit=crop" alt="Spin Bikes" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid var(--border-color);">
+                            <h4 style="font-size: 0.9rem;">Baaskiilada <br>(Spin Bikes)</h4>
+                        </div>
+                        <div class="trainer-card clickable-card" data-category="back" style="padding: 1rem; cursor: pointer;">
+                            <img src="https://images.unsplash.com/photo-1596357395217-80de13130e92?q=80&w=200&h=200&auto=format&fit=crop" alt="Lat Pulldown" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid var(--border-color);">
+                            <h4 style="font-size: 0.9rem;">Qalabka Dhabarka <br>(Lat Pulldown)</h4>
+                        </div>
+                        <div class="trainer-card clickable-card" data-category="biceps" style="padding: 1rem; cursor: pointer;">
+                            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=200&h=200&auto=format&fit=crop" alt="Cable Machine" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid var(--border-color);">
+                            <h4 style="font-size: 0.9rem;">Qalabka Gacmaha <br>(Cable/Biceps)</h4>
+                        </div>
+                        <div class="trainer-card clickable-card" data-category="abs" style="padding: 1rem; cursor: pointer;">
+                            <img src="https://images.unsplash.com/photo-1579758629938-03607fc9e4e9?q=80&w=200&h=200&auto=format&fit=crop" alt="Ab Crunch" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid var(--border-color);">
+                            <h4 style="font-size: 0.9rem;">Qalabka Caloosha <br>(Ab Crunch)</h4>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#home" class="nav-item active" id="nav-home">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="#trainers" class="nav-item" id="nav-trainers">
+            <i class="fa-solid fa-dumbbell"></i>
+            <span>Trainers</span>
+        </a>
+        <a href="#settings" class="nav-item" id="nav-settings">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+
+    <!-- Edit Member Modal -->
+    <div id="edit-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Wax Ka Bedel Xogta (Edit)</h3>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="edit-form" class="contact-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label for="edit-name">Magaca (Name)</label>
+                    <input type="text" id="edit-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-trainer">Macalinka (Trainer)</label>
+                    <div class="select-wrapper">
+                        <select id="edit-trainer" required>
+                            <option value="Macalin Ali">Macalin Ali</option>
+                            <option value="Macalin Ahmed">Macalin Ahmed</option>
+                            <option value="Macalin Farah">Macalin Farah</option>
+                            <option value="Macalin Hassan">Macalin Hassan</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Xaalada Lacagta (Payment)</label>
+                    <div class="payment-radios">
+                        <label class="radio-label">
+                            <input type="radio" name="edit-payment" value="paid" required> 
+                            <span>Wuu Bixiyay</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="edit-payment" value="unpaid"> 
+                            <span>Ma Bixin</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Safey (Save Changes)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change PIN Modal -->
+    <div id="pin-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Bedel PIN-ka (Change PIN)</h3>
+                <button class="close-pin-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="pin-form" class="contact-form">
+                <div class="form-group">
+                    <label for="current-pin">PIN-ka Hadda (Current PIN)</label>
+                    <input type="password" id="current-pin" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="new-pin">PIN-ka Cusub (New PIN)</label>
+                    <input type="password" id="new-pin" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-pin">Xaqiiji PIN-ka (Confirm New PIN)</label>
+                    <input type="password" id="confirm-pin" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Bedel Password-ka</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Equipment Detail/Gallery Modal -->
+    <div id="equipment-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-container" style="max-width: 700px; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h3 id="equipment-modal-title">Doorasho (Selection)</h3>
+                <button class="close-equipment-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.5rem;" id="equipment-modal-desc">
+                Dooro mid ka mid ah qalabka kala duwan (Choose an equipment variation):
+            </p>
+            
+            <div class="gallery-grid" id="equipment-gallery">
+                <!-- Gallery items will be injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Link to JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
